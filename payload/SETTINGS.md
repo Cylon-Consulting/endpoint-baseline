@@ -3,8 +3,9 @@
 Every setting changed by `Invoke-EfficiencyBaseline.ps1` with the current
 `efficiency-config.json`, and the reason for each. Config toggle names in
 parentheses. Derived from WinUtil release 26.05.12 (business-trimmed) plus
-researched additions; last reviewed against WinUtil 26.11.13 and Win11Debloat
-on 2026-11-24 (`reviews/2026-11-24-upstream-review.md`). See git history for
+researched additions; last reviewed against WinUtil 26.11.13 on 2026-11-24
+(`reviews/2026-11-24-upstream-review.md`) and against Win11Debloat on
+2026-12-10 (`reviews/2026-12-10-upstream-review.md`). See git history for
 change control.
 
 ## Safety (runs first)
@@ -18,10 +19,12 @@ change control.
 | Change | Technical detail | Reason |
 |---|---|---|
 | Telemetry to minimum (`telemetryMachine`) | `Policies\DataCollection → AllowTelemetry=0` | Cuts diagnostic uploads (~6MB/day/machine) to required-only |
+| Feedback notifications off (`telemetryMachine`) | `Policies\Windows\DataCollection → DoNotShowFeedbackNotifications=1` | Machine-wide policy for the same intent as the per-user feedback setting below; supported on Pro. Side effect: Settings shows Feedback frequency as managed by the organisation |
+| Application telemetry off (`telemetryMachine`) | `Policies\Windows\AppCompat → AITEnable=0` | Group Policy "Turn off Application Telemetry": stops the compatibility engine collecting application usage data. Same family as the CEIP tasks below |
 | Activity history off (`activityHistory`, `telemetryMachine`) | `Policies\System → UploadUserActivities=0, PublishUserActivities=0, EnableActivityFeed=1` | Stops user activity being published or uploaded. `EnableActivityFeed` is held at 1 because upstream reports that 0 also disables Win+V clipboard history on affected builds (WinUtil PR #5035; not reproduced in our own test); writing 1 resets machines that got 0 from v1.0.5 and earlier |
-| Consumer features off (`consumerFeatures`) | `CloudContent → DisableWindowsConsumerFeatures=1` | Stops Windows auto-installing promoted apps — prevents future bloat |
+| Consumer features off (`consumerFeatures`) | `CloudContent → DisableWindowsConsumerFeatures=1` | Stops Windows auto-installing promoted apps — prevents future bloat. Microsoft documents this policy as Enterprise and Education only, so on Pro it is backed by the per-user values below |
 | Device companion apps off (`preventDeviceCompanionApps`) | `Policies\Device Metadata → PreventDeviceMetadataFromNetwork=1` | Stops Windows auto-installing vendor apps when a monitor, dock or printer is plugged in. Side effect: wanted vendor utilities no longer arrive on their own either |
-| WPBT execution off (`wpbt`) | `Session Manager → DisableWpbtExecution=1` | Blocks vendor firmware from injecting software at boot |
+| WPBT execution off (`wpbt`) | `Session Manager → DisableWpbtExecution=1` | Blocks vendor firmware from injecting software at boot. Side effect: firmware-persistent agents that rely on WPBT, including some laptop anti-theft products, are no longer reinstalled by the firmware (upstream warning, Win11Debloat #923) |
 | PowerShell 7 telemetry off (`powershell7Telemetry`) | Machine env var `POWERSHELL_TELEMETRY_OPTOUT=1` | Stops pwsh usage telemetry |
 | Widgets/news feed off (`disableWidgets`) | `Policies\Dsh → AllowNewsAndInterests=0` | Kills the persistent `webexperience` background process and its content pulls |
 | DiagTrack service disabled (`disableDiagTrack`) | `Stop-Service` + startup type Disabled | The main telemetry collector/uploader process |
@@ -55,6 +58,7 @@ users even when run as SYSTEM through RMM.
 | Bing in Start menu off (`disableBingSearchSuggestions`) | `Policies\Explorer → DisableSearchBoxSuggestions=1` + `Search → BingSearchEnabled=0` | Start search stops firing web requests per keystroke — instant local search; big win on hotspots |
 | Game DVR off per-user (`disableGameDVR`) | `GameConfigStore → GameDVR_Enabled=0` | Companion to machine policy |
 | Start menu recommendations off (`startMenuRecommendationsOff`) | `Explorer\Advanced → Start_IrisRecommendations=0` | Stops the suggestion engine churning in the Start menu |
+| Promoted-app auto-install off (`consumerFeatures`) | `ContentDeliveryManager → SilentInstalledAppsEnabled=0, PreInstalledAppsEnabled=0, OemPreInstalledAppsEnabled=0` | Per-user half of the consumer features toggle — intended to stop Windows and the PC maker silently installing promoted apps for the user. Undocumented by Microsoft but not edition-gated, unlike the machine policy; effect on Pro not yet confirmed by our own test |
 
 ## Removed apps (`removeAppx`) — Appx + provisioned, all users
 
@@ -74,7 +78,8 @@ users even when run as SYSTEM through RMM.
 ## Deliberately NOT touched
 
 - **Defender / AV** — fleet runs OpenText (Webroot); Defender stays factory-default as the automatic fallback
-- **Windows Copilot** — left enabled (`disableCopilot: false`); some users actively use it. Note: Recall is still disabled — separate feature, no workflow depends on it. Microsoft 365 Copilot (Office) was never affected by these policies either way
+- **Windows Copilot** — left enabled (`disableCopilot: false`); some users actively use it. Note: Recall is still disabled — separate feature, no workflow depends on it. Microsoft 365 Copilot (Office) was never affected by these policies either way. Click to Do (Copilot+ PCs) is left enabled on the same basis: it runs only when the user invokes it. Upstream's new Copilot taskbar/nudge and Edge AI values are not applied either
+- **Device co-installers** — Win11Debloat now sets `DisableCoInstallers=1`; not applied, because it changes how drivers install for docks, printers and other peripherals and has not been piloted
 - **Windows Error Reporting** — diagnostic value when investigating user issues; zero idle cost
 - **Location services** — uniform desktop/laptop payload; auto-timezone for field laptops
 - **Delivery Optimization** — WinUtil's Standard preset now disables it (`DODownloadMode=0`); left at the Windows default so machines on the same LAN keep sharing update downloads instead of each pulling over the WAN

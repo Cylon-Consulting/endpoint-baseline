@@ -1,12 +1,12 @@
 {
   "createRestorePoint": true,
-  "telemetryMachine": false,
+  "telemetryMachine": true,
   "telemetryPerUser": false,
   "disableDiagTrack": false,
   "svchostConsolidation": false,
-  "activityHistory": true,
-  "consumerFeatures": false,
-  "preventDeviceCompanionApps": true,
+  "activityHistory": false,
+  "consumerFeatures": true,
+  "preventDeviceCompanionApps": false,
   "wpbt": false,
   "powershell7Telemetry": false,
   "disableWidgets": false,
@@ -21,8 +21,8 @@
   "disableRecall": false,
   "disableGameDVR": false,
   "edgeBackgroundOff": false,
-  "edgePromotionsOff": true,
-  "startMenuRecommendationsOff": true,
+  "edgePromotionsOff": false,
+  "startMenuRecommendationsOff": false,
   "disableFastStartup": false,
   "removeAppx": []
 }

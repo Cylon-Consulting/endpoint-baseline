@@ -12,14 +12,14 @@
       "repo": "Raphire/Win11Debloat",
       "branch": "master",
       "path": "Regfiles",
-      "lastReviewed": "0801d25463cf59ebe3da579c7aafa789155a6f0f"
+      "lastReviewed": "baa060f331a9a45920105467944f29ebeeabb8c8"
     },
     {
       "name": "Win11Debloat recommended defaults",
       "repo": "Raphire/Win11Debloat",
       "branch": "master",
       "path": "Config/DefaultSettings.json",
-      "lastReviewed": "0eec316edb2a7aa0c0a53dc19fc5fa507ba103ae"
+      "lastReviewed": "a4549167bbae9729d57a49643cfc4dca9f64e009"
     },
     {
       "name": "Microsoft VDOT optimization tool",

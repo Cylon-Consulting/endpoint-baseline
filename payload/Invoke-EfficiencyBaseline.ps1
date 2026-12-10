@@ -129,6 +129,10 @@ if ($cfg.telemetryMachine) {
     Invoke-Step 'Telemetry policies (machine)' {
         Set-Reg 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection' AllowTelemetry 0
         Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' PublishUserActivities 0
+        # Machine-wide policy behind the per-user Siuf feedback setting below.
+        Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection' DoNotShowFeedbackNotifications 1
+        # 'Turn off Application Telemetry' policy (0 = engine off).
+        Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat' AITEnable 0
     }
 }
 if ($cfg.activityHistory) {
@@ -142,6 +146,7 @@ if ($cfg.activityHistory) {
     }
 }
 if ($cfg.consumerFeatures) {
+    # Machine half of the toggle; the per-user half is applied below.
     Invoke-Step 'Consumer features off (no auto-installed promo apps)' {
         Set-Reg 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\CloudContent' DisableWindowsConsumerFeatures 1
     }
@@ -265,7 +270,7 @@ if ($cfg.disableFastStartup) {
 # --- Per-user settings (all profiles + Default User template) -------------
 if ($cfg.telemetryPerUser -or $cfg.endTaskOnTaskbar -or $cfg.explorerAutoDiscoveryFix -or
     $cfg.disableBingSearchSuggestions -or $cfg.disableCopilot -or $cfg.disableGameDVR -or
-    $cfg.startMenuRecommendationsOff) {
+    $cfg.startMenuRecommendationsOff -or $cfg.consumerFeatures) {
     Invoke-Step 'Per-user privacy/UX settings (all profiles)' {
         Invoke-PerUserHive {
             param($root)
@@ -300,6 +305,17 @@ if ($cfg.telemetryPerUser -or $cfg.endTaskOnTaskbar -or $cfg.explorerAutoDiscove
             }
             if ($cfg.startMenuRecommendationsOff) {
                 Set-Reg "$root\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" Start_IrisRecommendations 0
+            }
+            if ($cfg.consumerFeatures) {
+                # Per-user half of the toggle. The machine policy
+                # (DisableWindowsConsumerFeatures) is documented for
+                # Enterprise and Education only. These per-user values are
+                # undocumented but not edition-gated; they are intended to
+                # stop promoted and OEM apps auto-installing.
+                $cdm = "$root\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager"
+                Set-Reg $cdm SilentInstalledAppsEnabled 0
+                Set-Reg $cdm PreInstalledAppsEnabled 0
+                Set-Reg $cdm OemPreInstalledAppsEnabled 0
             }
         }
     }

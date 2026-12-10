@@ -9,11 +9,10 @@
     Copy the whole repo folder to the test machine and run this elevated.
 
     Default config is testing\local-delta-config.json: only the toggles
-    changed in the 2026-11-24 upstream review (activityHistory,
-    preventDeviceCompanionApps, edgePromotionsOff,
-    startMenuRecommendationsOff) plus the restore point. Everything else in
-    the baseline is switched off, so nothing is uninstalled and no services
-    or tasks are touched.
+    changed in the 2026-12-10 upstream review (telemetryMachine,
+    consumerFeatures) plus the restore point. Everything else in the
+    baseline is switched off, so nothing is uninstalled and no services or
+    tasks are touched.
 
     -AuditOnly  Read-only: run the audit and stop. Changes nothing.
     -Full       Apply payload\efficiency-config.json instead - the complete
@@ -62,19 +61,11 @@ $after  = Join-Path $outDir 'after.json'
 # Audit rows this change set is expected to move. Labels must match
 # Get-BaselineState.ps1.
 $targets = @(
-    'Activity feed (1 keeps Win+V)'
-    'Upload user activities'
-    'Device companion apps'
-    'Edge recommendations'
-    'Edge shopping assistant'
-    'Edge Rewards'
-    'Edge default-browser campaigns'
-    'Edge Spotlight recommendations'
-    'Edge feedback prompts'
-    'Edge wallet donation'
-    'Edge Acrobat button'
-    'Start suggested websites'
-    'Start menu recommendations'
+    'Feedback notifications (policy)'
+    'Application telemetry'
+    'Suggested apps auto-install'
+    'Preinstalled apps'
+    'OEM preinstalled apps'
 )
 
 if ($AuditOnly) {
@@ -126,8 +117,8 @@ if ($targetBad.Count -gt 0) { $targetBad | Format-Table Area, Setting, Current, 
 
 if ($applyExit -eq 0 -and $targetBad.Count -eq 0 -and $targetRows.Count -gt 0) {
     Write-Host "`nLOCAL TEST PASSED" -ForegroundColor Green
-    Write-Host 'Now check by hand: Win+V opens clipboard history, and Settings > System > Clipboard'
-    Write-Host 'is not marked as managed by your organisation. Sign out and back in first if it is.'
+    Write-Host 'Expected side effect: Settings > Privacy & security > Diagnostics & feedback shows'
+    Write-Host 'Feedback frequency as managed by your organisation.'
     exit 0
 }
 Write-Host "`nLOCAL TEST FAILED - payload exit $applyExit, $($targetBad.Count) targeted setting(s) not matching" -ForegroundColor Red

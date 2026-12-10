@@ -37,6 +37,8 @@ if (-not $OutFile) {
 
 $machineChecks = @(
     @{Area='Machine'; Label='Telemetry level';            Path='HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\DataCollection'; Name='AllowTelemetry'; Expected=0}
+    @{Area='Machine'; Label='Feedback notifications (policy)'; Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection'; Name='DoNotShowFeedbackNotifications'; Expected=1}
+    @{Area='Machine'; Label='Application telemetry';      Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppCompat'; Name='AITEnable'; Expected=0}
     @{Area='Machine'; Label='Publish user activities';    Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name='PublishUserActivities'; Expected=0}
     @{Area='Machine'; Label='Activity feed (1 keeps Win+V)'; Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name='EnableActivityFeed'; Expected=1}
     @{Area='Machine'; Label='Upload user activities';     Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\System'; Name='UploadUserActivities'; Expected=0}
@@ -85,6 +87,9 @@ $userChecks = @(
     @{Label='Bing in Start search';       Rel='Software\Microsoft\Windows\CurrentVersion\Search'; Name='BingSearchEnabled'; Expected=0}
     @{Label='Game DVR (user)';            Rel='System\GameConfigStore'; Name='GameDVR_Enabled'; Expected=0}
     @{Label='Start menu recommendations'; Rel='Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Name='Start_IrisRecommendations'; Expected=0}
+    @{Label='Suggested apps auto-install'; Rel='Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Name='SilentInstalledAppsEnabled'; Expected=0}
+    @{Label='Preinstalled apps';          Rel='Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Name='PreInstalledAppsEnabled'; Expected=0}
+    @{Label='OEM preinstalled apps';      Rel='Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'; Name='OemPreInstalledAppsEnabled'; Expected=0}
 )
 
 $results = @()
