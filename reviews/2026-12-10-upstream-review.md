@@ -20,10 +20,23 @@ at manifest v1.0.6. The app removal list and VDOT watches had no new commits.
 - `watchlist.json` marked reviewed at the two commits examined.
 - Independent review (separate agent, upstream delta re-derived from the
   two commit ranges): no code defects; wording fixes applied.
-- Not tested on Windows. The three changed scripts parse cleanly under
-  PowerShell 7 and the JSON files load; nothing was applied to a machine.
-  `testing/Invoke-LocalTest.ps1` and `testing/local-delta-config.json` now
-  target this change set for a run on one baselined workstation.
+- Local test, run 2026-12-16 after the push: `testing/Invoke-LocalTest.ps1`
+  applied `testing/local-delta-config.json` on one already-baselined
+  Windows 11 Business laptop (build 26200) under Windows PowerShell 5.1.
+  Payload exit 0, six values changed, 11 of 11 targeted settings match.
+- What the test did and did not show:
+  - The six changes were the three per-user values going 1 → 0 in a second
+    user profile and in the Default template, so the per-user write path
+    is confirmed.
+  - The two machine policies and the signed-in user's three values already
+    held the target values before the run. The payload cannot have set
+    them (it would have set every profile), so something else on that
+    machine did. Their writes ran without error but were not seen to
+    change anything.
+  - It confirms the values are written. It does not confirm that promoted
+    or OEM app installs stop.
+- Before that test the change had only been parse-checked under
+  PowerShell 7.
 
 ## Summary
 
@@ -76,7 +89,9 @@ on it.
 The per-user values in 1c are not tied to an edition, but they are
 undocumented and their effect on Pro has not been tested here (see the
 notes under section 1). Which editions the fleet runs was not checked in
-this review.
+this review. The local test machine reports Windows 11 Business, which as
+far as I know is Pro with Microsoft 365 Business activation, so the
+question applies to at least that machine.
 
 ### 2b. `wpbt` and firmware anti-theft agents
 
