@@ -1,6 +1,6 @@
 {
-  "version": "2026-11-24",
-  "winutilBranch": "26.11.13",
+  "version": "2026-12-16",
+  "winutilBranch": "26.12.13",
   "presetName": "Standard",
   "approvedPreset": [
     "WPFTweaksActivity",
@@ -21,13 +21,13 @@
     "WPFTweaksConsumerFeatures": "c34465ba568965d6d6a5bf86b5c0e0b798671dd3656ee3833d536b190d0d4331",
     "WPFTweaksDeleteTempFiles": "63fafe600f56a7d99d82f9054ec5e75f2d464b736303e98c054ced77541b0c33",
     "WPFTweaksDeliveryOptimization": "f28210cd122165e0d24499e0189f25d7928fc669cf1bd8ecd92d9ccf1b16c87d",
-    "WPFTweaksDisableExplorerAutoDiscovery": "40c425ad2a8f602d7f3926905a28844142c1544e0613d4d045b03079bc6c9327",
+    "WPFTweaksDisableExplorerAutoDiscovery": "881c96da1817189aae1c525145c414c95cf5276b1dd27159aa62c641b211fd54",
     "WPFTweaksDiskCleanup": "eeac08afd166624d171d2937c7ef4940cb04cc84b7c289bd34310b30439736e3",
     "WPFTweaksEndTaskOnTaskbar": "2a402d9e648a13ababf5c2dd63a28ebccff5b31acff7253adb5d2996de3f68d9",
     "WPFTweaksLocation": "8522ac9695b1b6dd879cc818b20f97501fd7a87b6c19bece7e7f7983e8a7c446",
     "WPFTweaksRestorePoint": "0d1fe744fd2562f324c7f23c9b94d4a967911781ce024e8893ab2f0a5412a851",
     "WPFTweaksServices": "fdb980b03222dfac7d043a6207210ec73d238118e5b9484cba82404f1ecc1242",
-    "WPFTweaksTelemetry": "805619aa31cf8e5fc7691929f384f0be25d00845a95923c99449e9e3b7e4c6f5",
+    "WPFTweaksTelemetry": "ca9a4dc8af8e284284ae53cde7ad86923423caea2b213a168b1a81caea3e5441",
     "WPFTweaksWPBT": "adeba32a9d5d18f41a672e140600cec1f1f4ad0e4af092a4f1f9d1b6f6bfc09b"
   }
 }
